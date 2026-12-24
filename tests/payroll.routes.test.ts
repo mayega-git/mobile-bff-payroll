@@ -31,4 +31,11 @@ describe('payroll routes', () => {
     expect(route.permission).toBe('hrm:payroll:validate');
     expect(route.upstream(input)).toBe('/api/v1/payroll/runs/a%2Fb/validate');
   });
+
+  it('reads the employer and the agencies of the session organization only', () => {
+    expect(find('GET', '/api/payroll/organization').upstream({ ...input, query: { organizationId: 'other' } })).toBe(
+      '/api/organizations/org-1',
+    );
+    expect(find('GET', '/api/agencies').upstream(input)).toBe('/api/organizations/org-1/agencies');
+  });
 });

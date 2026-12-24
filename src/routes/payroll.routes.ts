@@ -94,6 +94,9 @@ export const PAYROLL_ROUTES: readonly PayrollRoute[] = [
   list('/api/organization/services', ({ organizationId }) =>
     `/api/organizations/${id(organizationId)}/services`,
   ),
+  // Employer block of the payslip, and the agencies offered when a run is launched
+  list('/api/payroll/organization', ({ organizationId }) => `/api/organizations/${id(organizationId)}`),
+  list('/api/agencies', ({ organizationId }) => `/api/organizations/${id(organizationId)}/agencies`),
   // Monthly variables
   list('/api/payroll/variables', ({ query, organizationId }) =>
     `${BASE}/variables${search({ period: currentPeriod(), ...query, organizationId })}`,

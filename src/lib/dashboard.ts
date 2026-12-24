@@ -61,7 +61,13 @@ export function buildDashboard(sources: DashboardSources, now: Date = new Date()
     evolution: sorted
       .slice(0, 12)
       .reverse()
-      .map((r) => ({ periode: period(r), net: num(r.totalNet), cost: employerCost(r) })),
+      .map((r) => ({
+        periode: period(r),
+        gross: num(r.totalGross),
+        net: num(r.totalNet),
+        employerCharges: num(r.totalEmployerCharges),
+        cost: employerCost(r),
+      })),
     pipeline: {
       toValidate: inStatus(runs, 'CALCULATED', 'REVIEW').length,
       toApprove: inStatus(runs, 'VALIDATED').length,
