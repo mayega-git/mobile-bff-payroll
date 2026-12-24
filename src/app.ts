@@ -9,6 +9,7 @@ import type { BffEnv } from './config/env.js';
 import { KsmClient } from './ksm/client.js';
 import { apiFail, BffHttpError } from './lib/errors.js';
 import { registerAuthRoutes } from './routes/auth.routes.js';
+import { registerSsoRoutes } from './routes/sso.routes.js';
 import { registerFilesRoutes } from './routes/files.routes.js';
 import { registerPayrollRoutes } from './routes/payroll.routes.js';
 
@@ -79,6 +80,8 @@ export function buildMobileBffApp(opts: BuildAppOptions) {
     ksm: new KsmClient(opts.env, opts.fetchImpl),
   };
 
+  // Avant les routes de connexion : son contrôle s'applique à elles.
+  registerSsoRoutes(app, deps);
   registerAuthRoutes(app, deps);
   registerFilesRoutes(app, deps);
   registerPayrollRoutes(app, deps);
